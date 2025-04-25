@@ -1,1 +1,4 @@
-Welcome to the LuaVsCSharpUnity wiki!
+ - Create proper logic for the number calculations
+ - Create an easy way to input the amount of iterations
+ - Create a nicer display
+ - Create a proper way of gathering information, for the graph
