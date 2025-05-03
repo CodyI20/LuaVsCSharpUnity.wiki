@@ -36,7 +36,7 @@ Results are displayed visually in the Unity UI, using a traffic-light color syst
 
 Lua is a lightweight, embeddable scripting language popular in the game industry. It is often used for:
 
-* Game modding and customization
+* Game modding and customization (Used in games such as WoW and Roblox)
 * Defining dialogue trees or event systems
 * Allowing designers to write game logic without touching core code
 * Dynamically loading and executing logic at runtime
