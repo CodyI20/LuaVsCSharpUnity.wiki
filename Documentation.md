@@ -27,8 +27,8 @@ This Unity application serves as a lightweight benchmarking tool designed to:
 The benchmark system allows the user to select a test, choose between Lua or C#, and run it for a defined number of iterations (e.g., 1000). It automatically times the execution of each run and logs the results into a structured `.csv` file that includes:
 
 * Per-run execution times
-* Summary statistics (average, min, max)
-* Readiness for importing into data analysis tools like Excel or Google Sheets
+* Readiness for importing into data analysis tools like Excel or Google Sheets<s>Summary statistics (average, min, max)</s>
+* <s>Summary statistics (average, min, max)</s>
 
 Results are displayed visually in the Unity UI, using a traffic-light color system to indicate performance severity (low, medium, high).
 
