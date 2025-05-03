@@ -1,6 +1,6 @@
-# 📘 Lua vs C# UI Benchmarking in Unity
+# Lua vs C# UI Benchmarking in Unity
 
-## 🧠 Project Motivation & Goals
+## Project Motivation & Goals
 
 This project was created as part of an academic evaluation to explore the **trade-offs of using embedded scripting languages**—specifically **Lua via MoonSharp**—inside the Unity game engine. Many large-scale applications and games utilize scripting layers for flexibility, modding, or runtime behavior changes. However, this flexibility comes at the cost of performance.
 
@@ -8,15 +8,15 @@ The central **research question** explored is:
 
 > *“What is the computational cost of using Lua (embedded with MoonSharp) for UI-based operations in Unity compared to native C#?”*
 
-### 🌟 Objectives
+### Objectives
 
-* ✅ Build a test framework to run identical logic in Lua and C#.
-* ✅ Allow side-by-side performance comparisons across several levels of computational complexity.
-* ✅ Visualize performance differences through UI and exportable data (CSV).
-* ✅ Analyze results using statistical tools (mean, stdev, charts).
-* ✅ Justify when/why one system might be preferred over the other in real-world scenarios.
+* Build a test framework to run identical logic in Lua and C#.
+* Allow side-by-side performance comparisons across several levels of computational complexity.
+* Visualize performance differences through UI and exportable data (CSV).
+* Analyze results using statistical tools (mean, stdev, charts).
+* Justify when/why one system might be preferred over the other in real-world scenarios.
 
-## 🔍 Project Overview
+## Project Overview
 
 This Unity application serves as a lightweight benchmarking tool designed to:
 
@@ -32,7 +32,7 @@ The benchmark system allows the user to select a test, choose between Lua or C#,
 
 Results are displayed visually in the Unity UI, using a traffic-light color system to indicate performance severity (low, medium, high).
 
-## ❓ Why Lua?
+## Why Lua?
 
 Lua is a lightweight, embeddable scripting language popular in the game industry. It is often used for:
 
@@ -43,7 +43,7 @@ Lua is a lightweight, embeddable scripting language popular in the game industry
 
 Using Lua inside Unity is less common than in engines like Roblox or custom C++ engines, but with the **MoonSharp interpreter**, Lua becomes a viable option for Unity-based scripting.
 
-## 🧪 Test Overview
+## Test Overview
 
 Tests are designed to be progressively more complex, with identical logic implemented in both Lua and C#:
 
@@ -52,9 +52,9 @@ Tests are designed to be progressively more complex, with identical logic implem
 * UI text set to "Hello from \[LANGUAGE]" 1000 times
 * Measures basic loop and UI assignment cost
 
-### Test 2 - "Image Color Logic"
+### Test 2 - "Dynamic UI Element instantiation"
 
-* Random numbers + math logic determine image color (red/green)
+* Instantiate prefab UI elements within a panel
 * Slightly more computational
 
 ### Test 3+ (Advanced Tests)
@@ -62,9 +62,9 @@ Tests are designed to be progressively more complex, with identical logic implem
 * Include conditionals, nested loops, string operations, and simulated workloads
 * Designed to emphasize differences in computation efficiency
 
-## 📈 Evaluation Methodology
+## Evaluation Methodology
 
-* Each test is executed \~20 times per language
+* Each test is executed \~20 times (by default, but it can be changed easily within the editor PER test) per language
 * Run times recorded and saved in CSV
 * Data imported into Google Sheets / Excel
 * Graphs generated for each test:
@@ -72,7 +72,7 @@ Tests are designed to be progressively more complex, with identical logic implem
   * **Bar or Line Charts** comparing C# vs Lua
   * **Error Bars** based on standard deviation
 
-## 📤 Export Format (CSV)
+## Export Format (CSV)
 
 ```
 RUNS,LUA,C#
@@ -82,7 +82,7 @@ RUNS,LUA,C#
 20,0.968,0.0067
 ```
 
-## 📚 Justification & Understanding
+## Justification & Understanding
 
 This benchmark suite meets the rubric requirements by:
 
@@ -91,10 +91,10 @@ This benchmark suite meets the rubric requirements by:
 * Using a **data-driven approach** to support conclusions
 * Documenting the technical setup, logic structure, and export format for reproducibility
 
-## ✅ Conclusion
+## Conclusion
 
 This Unity project not only benchmarks Lua vs C# for UI tasks but also presents a useful academic and technical exploration into scripting performance. It can be extended to support other scripting engines or applied to real-world projects that need a data-driven evaluation of runtime efficiency.
 
 ---
 
-For full source code, test definitions, and data files, visit the \[repository root].
+For full source code, test definitions, and data files, visit the \[main].
