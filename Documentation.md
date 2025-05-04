@@ -92,19 +92,19 @@ A brief summary of what applies to all the tests:
 
 This first test was created to establish a baseline. The aim was to assess how these languages perform when facing up against a quick and simple task.
 
-As can be observed, despite being a mundane task, there is already a clear difference between C#'s and LUA's execution times.
+As can be observed, despite being a mundane task, there is already a clear difference between C#'s and Lua's execution times.
 
  * C# sits at around 0.01 ms
- * LUA sits around 1 ms
+ * Lua sits around 1 ms
 
 ![DynamicUIElementGenerationAndDeletion](https://github.com/user-attachments/assets/f3c245d0-7ca9-4aac-9141-22723e5e1471)
 
 This second test is the only one in the series that shows both languages being relatively close to each other. It mostly happens due to it being heavier on Unity's API rather than the language itself. This is also the reason why it's considered low severity in terms of computation time.
 
-As can be observed, although close, LUA is still almost twice slower in computing.
+As can be observed, although close, Lua is still almost twice slower in computing.
 
 * C# sits at around 60 ms
-* LUA sits at around 100 with spikes up to 130 ms
+* Lua sits at around 100 with spikes up to 130 ms
 
 
 ### Very clear differences from here on out
@@ -114,7 +114,7 @@ As can be observed, although close, LUA is still almost twice slower in computin
 This third test shows purely the language's power to compute, since it works with data allocation within collectibles (e.g. LIST, which is what was used in the test). If the previous test was close, this one is far from it. The difference is extremely clear and shows just how much fast C# is when it comes to these types of operations.
 
 * C# sits at around 2.8 ms
-* LUA sits at around a whopping 800ms with massive spikes, ranging from 769 ms all the way to 989.59 ms. This also proves that it's much more unstable than C#
+* Lua sits at around a whopping 800ms with massive spikes, ranging from 769 ms all the way to 989.59 ms. This also proves that it's much more unstable than C#
 
 ![NestedLoops](https://github.com/user-attachments/assets/1786d3ae-e575-4bf3-91a6-b43e20693ed7)
 
@@ -123,19 +123,23 @@ The fourth test strictly presents the power of the language to perform a huge am
 Once again, C# proves to be way faster:
 
 * C# sits at around 32 ms with almost no variance
-* LUA sits at around 3000ms with noticeable spikes ranging from 2930 ms to 3198 ms
+* Lua sits at around 3000ms with noticeable spikes ranging from 2930 ms to 3198 ms
 
 ![SortAndSearch](https://github.com/user-attachments/assets/bce4ffa5-4700-4765-8ef6-02d2152f228c)
 
-The final test was supposed to be one that stressed both languages far more than the previous tests combined. It goes through a loop while searching and sorting the elements every iteration. Surprisingly, C# seemed to be very minimally affected by this. Unfortunately not the same can be said about LUA which, as expected, performed the worst out of all the tests.
+The final test was supposed to be one that stressed both languages far more than the previous tests combined. It goes through a loop while searching and sorting the elements every iteration. Surprisingly, C# seemed to be very minimally affected by this. Unfortunately not the same can be said about Lua which, as expected, performed the worst out of all the tests.
 
 * C# sits at around 38 ms
-* LUA sits at around 5800ms with surprisingly small spikes, judging by how expensive this operation is, ranging from 5718 ms to 5936 ms
+* Lua sits at around 5800ms with surprisingly small spikes, judging by how expensive this operation is, ranging from 5718 ms to 5936 ms
+
+
+### Test conclusion
+Although at first it seemed like they were relatively close, with Lua still being the slower language, it soon became very clear that C# is more optimized and performs better overall in the context of Unity UI.
 
 ## Export Format (CSV)
 - Example from the .csv from the first test
 ```
-RUNS,LUA,C#
+RUN,Lua,C#
 1,16.3593,0.1688
 2,0.947,0.0067
 ...
