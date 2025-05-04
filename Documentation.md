@@ -132,9 +132,22 @@ The final test was supposed to be one that stressed both languages far more than
 * C# sits at around 38 ms
 * Lua sits at around 5800ms with surprisingly small spikes, judging by how expensive this operation is, ranging from 5718 ms to 5936 ms
 
+### Benchmark Summary Table
+
+| Test Name                     | Avg Time (C#) | Avg Time (Lua) | Lua vs C# |
+|------------------------------|---------------|----------------|-----------|
+| Text Test                    | 0.01 ms       | 1.00 ms        | 100x slower |
+| Dynamic UI Generation        | 60 ms         | 100 ms         | ~1.67x slower |
+| Dynamic Data Allocation      | 2.8 ms        | 800 ms         | ~286x slower |
+| Nested Loops                 | 32 ms         | 3000 ms        | ~93.75x slower |
+| Sort & Search                | 38 ms         | 5800 ms        | ~152.63x slower |
+
+_These values are based on the average of 20 runs, each performing 1000 iterations per language test._
+
+
 
 ### Test conclusion
-Although at first it seemed like they were relatively close, with Lua still being the slower language, it soon became very clear that C# is more optimized and performs better overall in the context of Unity UI.
+Although at first it seemed like they were relatively close, with Lua still being the slower language, it soon became very clear that C# is more optimized and performs better overall in the current context. Although Lua can be used, the performance difference makes it unsuitable for CPU-heavy UI operations in Unity without optimization or native extension support.
 
 ## Export Format (CSV)
 - Example from the .csv from the first test
