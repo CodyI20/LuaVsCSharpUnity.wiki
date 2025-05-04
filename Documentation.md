@@ -43,6 +43,8 @@ Lua is a lightweight, embeddable scripting language popular in the game industry
 
 Using Lua inside Unity is less common than in engines like Roblox or custom C++ engines, but with the **MoonSharp interpreter**, Lua becomes a viable option for Unity-based scripting.
 
+“Lua is commonly used in games for runtime flexibility, but its performance compared to native code is a known tradeoff [Ref: Game Programming Gems 2, Lua in Games, Gamasutra article]. This project aims to quantify that difference within Unity.”
+
 ## Test Overview
 
 Tests are designed to be progressively more complex, with identical logic implemented in both Lua and C#:
