@@ -86,13 +86,13 @@ A brief summary of what applies to all the tests:
 * The tests ran on the default settings of 1000 iterations of their own logic per 20 total separate runs ( Both values can be adjusted in the Unity Editor - even during runtime! )
 * Each different kind of test is more computationally expensive than the previous one (in a sense that the DynamicUIElement test is more expensive to compute than the TextTest, and so on)
 * They were conducted using the BenchmarkManager's `RunBothBenchmarks` function
-* All the time stamps have been recorded in milliseconds using REAL TIME.
+* All the time stamps have been recorded in milliseconds using real-time.
 
 ![TextTest](https://github.com/user-attachments/assets/87ad0ef9-6ab6-431a-8da1-9dd3c3b93c63)
 
 This first test was created to establish a baseline. The aim was to assess how these languages perform when facing up against a quick and simple task.
 
-As can be observed, despite being a mundane task, there is already a clear difference between C#'s and Lua's execution times.
+As results show, despite being a mundane task, there is already a clear difference between C#'s and Lua's execution times.
 
  * C# sits at around 0.01 ms
  * Lua sits around 1 ms
@@ -101,7 +101,7 @@ As can be observed, despite being a mundane task, there is already a clear diffe
 
 This second test is the only one in the series that shows both languages being relatively close to each other. It mostly happens due to it being heavier on Unity's API rather than the language itself. This is also the reason why it's considered low severity in terms of computation time.
 
-As can be observed, although close, Lua is still almost twice slower in computing.
+As seen in the graph, although close, Lua is still almost twice slower in computing.
 
 * C# sits at around 60 ms
 * Lua sits at around 100 with spikes up to 130 ms
@@ -111,7 +111,7 @@ As can be observed, although close, Lua is still almost twice slower in computin
 
 ![DynamicDataStructureAllocation](https://github.com/user-attachments/assets/d63173e9-71c2-454a-a006-eb381fb6fbe3)
 
-This third test shows purely the language's power to compute, since it works with data allocation within collectibles (e.g. LIST, which is what was used in the test). If the previous test was close, this one is far from it. The difference is extremely clear and shows just how much fast C# is when it comes to these types of operations.
+This third test shows purely the language's power to compute, since it works with data allocation within collectibles (e.g. LIST, which is what was used in the test). If the previous test was close, this one is far from it. The difference is extremely clear and shows just how much faster C# is when it comes to these types of operations.
 
 * C# sits at around 2.8 ms
 * Lua sits at around a whopping 800ms with massive spikes, ranging from 769 ms all the way to 989.59 ms. This also proves that it's much more unstable than C#
