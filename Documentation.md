@@ -127,7 +127,7 @@ Once again, C# proves to be way faster:
 
 ![SortAndSearch](https://github.com/user-attachments/assets/bce4ffa5-4700-4765-8ef6-02d2152f228c)
 
-The final test was supposed to be one that stressed both languages far more than the previous tests combined. It goes through a loop while searching and sorting the elements every iteration. Surprisingly, C# seemed to be very minimally affected by this. Unfortunately not the same can be said about Lua which, as expected, performed the worst out of all the tests.
+The final test was supposed to be one that stressed both languages far more than the previous tests combined. It goes through a loop while searching and sorting a list of integers every iteration. Surprisingly, C# seemed to be very minimally affected by this. Unfortunately not the same can be said about Lua which, as expected, performed the worst out of all the tests.
 
 * C# sits at around 38 ms
 * Lua sits at around 5800ms with surprisingly small spikes, judging by how expensive this operation is, ranging from 5718 ms to 5936 ms
