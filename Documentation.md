@@ -51,6 +51,7 @@ Tests are designed to be progressively more complex, with identical logic implem
 
 * UI text set to "Hello from \[LANGUAGE]" 1000 times
 * Measures basic loop and UI assignment cost
+* Establishes baseline performance difference.
 
 ### Test 2 - "Dynamic UI Element instantiation"
 
@@ -65,15 +66,74 @@ Tests are designed to be progressively more complex, with identical logic implem
 ## Evaluation Methodology
 
 * Each test is executed \~20 times (by default, but it can be changed easily within the editor PER test) per language
-* Run times recorded and saved in CSV
-* Data imported into Google Sheets / Excel
-* Graphs generated for each test:
+* Run times are recorded and saved in CSV format
+* Data is imported into Google Sheets / Excel
+* The graphs are generated for each test:
 
   * **Bar or Line Charts** comparing C# vs Lua
-  * **Error Bars** based on standard deviation
+
+Initially, the main idea was for tests for be conducted manually. It would mean that personally, I would have to press the execution button a certain amount of times while collecting all the execution times on a notepad/notebook. This data would be then transferred to Google Sheets where the graphs would be automatically generated. This, however, would have taken a great deal of time, effort and overall it wouldn't be a proper way of conducting tests.
+
+I quickly diverted from that plan and took the automation route, which proved to be, as expected, the fastest, easiest and most reliable way to gather information. To do so, a benchmarking manager had to be created, which in this project's case houses two important functions. 
+
+`RunBenchmark`     AND     `RunBothBenchmarks`. These two functions, along with the `Singleton<T>` base class, allowed for seamless integration into the current workflow of the test environment. All that needs to be done for a benchmark to be run, is to call the function with the specified parameters, and a .csv file, with the appropriate headers and data, will be automatically created inside the globally accessible SharedAssets folder.
+
+## Analysis
+
+Below you can find the graphs from all the conducted tests. Since the main goal of the project was to compare C# to an interpreted language in the context of Unity UI, the information was gathered with the "Two systems same workload" comparison in mind. 
+
+A brief summary of what applies to all the tests:
+* The tests ran on the default settings of 1000 iterations of their own logic per 20 total separate runs ( Both values can be adjusted in the Unity Editor - even during runtime! )
+* Each different kind of test is more computationally expensive than the previous one (in a sense that the DynamicUIElement test is more expensive to compute than the TextTest, and so on)
+* They were conducted using the BenchmarkManager's `RunBothBenchmarks` function
+* All the time stamps have been recorded in milliseconds using REAL TIME.
+
+![TextTest](https://github.com/user-attachments/assets/87ad0ef9-6ab6-431a-8da1-9dd3c3b93c63)
+
+This first test was created to establish a baseline. The aim was to assess how these languages perform when facing up against a quick and simple task.
+
+As can be observed, despite being a mundane task, there is already a clear difference between C#'s and LUA's execution times.
+
+ * C# sits at around 0.01 ms
+ * LUA sits around 1 ms
+
+![DynamicUIElementGenerationAndDeletion](https://github.com/user-attachments/assets/f3c245d0-7ca9-4aac-9141-22723e5e1471)
+
+This second test is the only one in the series that shows both languages being relatively close to each other. It mostly happens due to it being heavier on Unity's API rather than the language itself. This is also the reason why it's considered low severity in terms of computation time.
+
+As can be observed, although close, LUA is still almost twice slower in computing.
+
+* C# sits at around 60 ms
+* LUA sits at around 100 with spikes up to 130 ms
+
+
+### Very clear differences from here on out
+
+![DynamicDataStructureAllocation](https://github.com/user-attachments/assets/d63173e9-71c2-454a-a006-eb381fb6fbe3)
+
+This third test shows purely the language's power to compute, since it works with data allocation within collectibles (e.g. LIST, which is what was used in the test). If the previous test was close, this one is far from it. The difference is extremely clear and shows just how much fast C# is when it comes to these types of operations.
+
+* C# sits at around 2.8 ms
+* LUA sits at around a whopping 800ms with massive spikes, ranging from 769 ms all the way to 989.59 ms. This also proves that it's much more unstable than C#
+
+![NestedLoops](https://github.com/user-attachments/assets/1786d3ae-e575-4bf3-91a6-b43e20693ed7)
+
+The fourth test strictly presents the power of the language to perform a huge amount of mathematical equations ( If left on default settings this is around 100.000+ operations per outer loop, with only two nested for loops ).
+
+Once again, C# proves to be way faster:
+
+* C# sits at around 32 ms with almost no variance
+* LUA sits at around 3000ms with noticeable spikes ranging from 2930 ms to 3198 ms
+
+![SortAndSearch](https://github.com/user-attachments/assets/bce4ffa5-4700-4765-8ef6-02d2152f228c)
+
+The final test was supposed to be one that stressed both languages far more than the previous tests combined. It goes through a loop while searching and sorting the elements every iteration. Surprisingly, C# seemed to be very minimally affected by this. Unfortunately not the same can be said about LUA which, as expected, performed the worst out of all the tests.
+
+* C# sits at around 38 ms
+* LUA sits at around 5800ms with surprisingly small spikes, judging by how expensive this operation is, ranging from 5718 ms to 5936 ms
 
 ## Export Format (CSV)
-
+- Example from the .csv from the first test
 ```
 RUNS,LUA,C#
 1,16.3593,0.1688
